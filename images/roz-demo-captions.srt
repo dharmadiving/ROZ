@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:03,000
+ROZ • Offline résumé and job application practice
+
+2
+00:00:03,000 --> 00:00:10,500
+STAGED MISMATCH • Role text manually placed in Phone
+
+3
+00:00:10,500 --> 00:00:15,000
+A deliberate example; ROZ did not create this mismatch
+
+4
+00:00:15,000 --> 00:00:21,000
+Run local test to reset and verify the sample form
+
+5
+00:00:21,000 --> 00:00:26,000
+5/5 sample checks: recognized fields + résumé attachment
+
+6
+00:00:26,000 --> 00:00:30,000
+Try the two-minute demo • share feedback on GitHub
