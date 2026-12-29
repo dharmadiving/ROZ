@@ -1,0 +1,19 @@
+# Security and privacy
+
+This release is a single-user simulation. Only use fictional answers on a trusted, single-user computer. Never enter credentials, contact details, real resumes or sensitive data. Free text cannot reliably be classified. Use a private browser window without extensions or autofill.
+
+The local server accepts IPv4 loopback only. Do not expose it through a tunnel, proxy, container port mapping or shared host. Local HTTP has no TLS. Other local processes, extensions and services on the same host may see session information. Cookies are not isolated by port. Avoid running other local web services during the demo. The temporary folder contains plaintext synthetic data. An abrupt exit may leave it behind. Browser history and terminal scrollback may retain a link.
+
+The invitation is single-use and expires. The server checks the request host, form origin, session, anti-forgery token and confirmation version. The wizard has no production mode, remote provider or live submission. The studio can read a file you choose and save text or print a PDF. Saved copies persist after clearing the page. Use only trusted fictional files and a local destination. The demo does not defend against a compromised machine or resource exhaustion.
+
+## Report a concern privately
+
+Use the Security tab of the official ROZ repository and choose **Report a vulnerability** when available. If no private channel is available, withhold the details and request a private reporting channel without describing the issue. Do not open a public issue with security details.
+
+Include the version, operating system, browser, impact, and the smallest fictional steps that reproduce the problem. Omit documents, login links, credentials, private paths and screenshots of personal data. Stop using the affected tool until reviewed.
+
+## Maintainer checklist
+
+Enable private vulnerability reporting before distribution. Confirm receipt privately, reproduce with synthetic inputs, and coordinate a fix before public disclosure. Rebuild the archive, check its digest and publish corrected versions only after review.
+
+The demo needs a patched browser and, for the wizard, a patched Python interpreter. The release includes no external runtime packages or hosted workflows.
