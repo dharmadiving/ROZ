@@ -6,7 +6,7 @@ Build a résumé draft, compare it with one fictional job post, and check a simu
 
 **[Download the verified ROZ release ZIP](https://github.com/dharmadiving/ROZ/releases/download/v1.0.0-rc.2/ROZ-1.0.0-rc.2.zip)** · [SHA-256 checksum](https://github.com/dharmadiving/ROZ/releases/download/v1.0.0-rc.2/ROZ-1.0.0-rc.2.sha256)
 
-**[Watch the captioned 30-second demo](images/roz-demo.mp4)** · [Read the captions](images/roz-demo-captions.srt)
+**[Download the captioned 30-second demo (MP4)](https://raw.githubusercontent.com/dharmadiving/ROZ/main/images/roz-demo.mp4)** · [Read the captions](images/roz-demo-captions.srt)
 
 The clip includes a manually staged field mismatch. ROZ did not create it; the follow-up local test resets the fictional form and checks the sample field mapping and résumé attachment.
 
