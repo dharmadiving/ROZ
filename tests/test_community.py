@@ -32,10 +32,18 @@ class CommunityTests(unittest.TestCase):
         self.assertFalse(any(n.startswith('.github/') for n in release.FILES))
 
     def test_published_links(self):
+        version = (ROOT / "VERSION").read_text().strip()
+        repo = "https://github.com/dharmadiving/ROZ"
+        download = f"{repo}/releases/download/v{version}/ROZ-{version}"
+        external = {download + ".zip", download + ".sha256", repo + "/issues/new",
+                    "https://raw.githubusercontent.com/dharmadiving/ROZ/main/images/roz-demo.mp4"}
         for name in release.FILES:
             if name.endswith('.md'):
                 for target in re.findall(r'\]\(([^)]+)\)', (ROOT / name).read_text(encoding='utf8')):
-                    self.assertIn(target.split('#')[0], release.FILES)
+                    if target.startswith("https://"):
+                        self.assertIn(target, external)
+                    else:
+                        self.assertIn(target.split('#')[0], release.FILES)
 
     def test_screenshot_metadata(self):
         for name in ('images/studio.png', 'images/form-check.png'):

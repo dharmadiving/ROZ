@@ -13,7 +13,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = """
-.gitattributes .gitignore CHANGELOG.md CONTRIBUTING.md VERSION Roz-Offline.html Roz-Local-Check.html images/studio.png images/form-check.png tests/test_community.py AGENTS.md LICENSE README.md SECURITY.md
+.gitattributes .gitignore CHANGELOG.md CONTRIBUTING.md VERSION Roz-Offline.html Roz-Local-Check.html images/studio.png images/form-check.png images/roz-demo-captions.srt tests/test_community.py AGENTS.md LICENSE README.md SECURITY.md
 run_roz.py roz_runner/__init__.py roz_runner/peer_cli.py roz_runner/peer_intake.py
 roz_runner/peer_profiles.py roz_runner/peer_proposals.py roz_runner/peer_readiness.py
 roz_runner/peer_run_gate.py tests/test_demo.py tests/test_peer_proposals.py tests/test_peer_run_gate.py
