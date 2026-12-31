@@ -1,4 +1,4 @@
-"""Verify or build only the reviewed demo files. Never publish."""
+"""Verify or build only the reviewed community files. Never publish."""
 import argparse
 import ast
 import hashlib
@@ -18,6 +18,9 @@ run_roz.py roz_runner/__init__.py roz_runner/peer_cli.py roz_runner/peer_intake.
 roz_runner/peer_profiles.py roz_runner/peer_proposals.py roz_runner/peer_readiness.py
 roz_runner/peer_run_gate.py tests/test_demo.py tests/test_peer_proposals.py tests/test_peer_run_gate.py
 tools/release.py tests/test_release.py
+Roz-Community.html COMMUNITY.md roz_runner/community_cli.py roz_runner/community_engine.py
+roz_runner/community_example.py roz_runner/community_report.py roz_runner/community_store.py
+tests/test_community_cli.py tests/test_community_engine.py tests/test_community_report.py
 QUESTIONNAIRE.md RESUME-ATS.md roz_runner/answer_sheet.py tests/test_answers.py
 """.split()
 FORBIDDEN = re.compile(
@@ -36,6 +39,10 @@ def check(name, text):
         return
     for node in ast.walk(ast.parse(text)):
         if isinstance(node, ast.ImportFrom):
+            if name.startswith("roz_runner/community_") and node.level and (
+                    node.level != 1 or node.module not in {
+                        "community_engine", "community_store", "community_report", "community_example"}):
+                raise ValueError("Unreviewed relative import in " + name)
             modules = [] if node.level else [node.module]
         elif isinstance(node, ast.Import):
             modules = [alias.name for alias in node.names]
@@ -45,6 +52,12 @@ def check(name, text):
             root = module.split(".")[0]
             if root not in sys.stdlib_module_names and root not in {"roz_runner", "tools"}:
                 raise ValueError("Unexpected dependency in " + name)
+            if name.startswith("roz_runner/community_") and root not in {
+                "argparse", "base64", "collections", "contextlib", "fractions", "hashlib",
+                "html", "json", "os", "pathlib", "re", "sqlite3", "sys", "tempfile", "time",
+                "unicodedata"
+            }:
+                raise ValueError("Unreviewed community import in " + name)
             if name.startswith("roz_runner/") and root in {
                 "subprocess", "socket", "webbrowser", "ctypes", "ftplib", "smtplib", "pickle"
             }:
@@ -96,7 +109,7 @@ def test_clean(blob):
     with tempfile.TemporaryDirectory() as directory:
         with zipfile.ZipFile(io.BytesIO(blob)) as archive:
             archive.extractall(directory)
-        cmd = [sys.executable, "-ES"]
+        cmd = [sys.executable, "-ESB"]
         report = subprocess.check_output(cmd + ["run_roz.py", "peer-readiness", "check",
                                                 "--mode", "local-demo"], cwd=directory, timeout=15)
         result = json.loads(report)
@@ -125,7 +138,7 @@ def main():
     if args.build:
         folder = ROOT / "dist"
         folder.mkdir(exist_ok=True)
-        path = folder / "ROZ-1.0.0-rc.2.zip"
+        path = folder / "ROZ-2.0.0.zip"
         sidecar = path.with_suffix(".sha256")
         for target in (folder, path, sidecar):
             if target.resolve() != target or target.is_symlink():

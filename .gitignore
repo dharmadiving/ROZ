@@ -12,3 +12,11 @@ dist/
 *.jsonl
 *.sqlite*
 *.zip
+dashboard.html
+packet-*.txt
+.roz-community/
+*.db
+*.csv
+*.rtf
+*.doc
+*.xlsx

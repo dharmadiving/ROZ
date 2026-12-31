@@ -29,4 +29,7 @@ class ReleaseTests(unittest.TestCase):
             release.check("roz_runner/example.py", "import example_dependency")
         with self.assertRaises(ValueError):
             release.check("roz_runner/example.py", "import subprocess")
+        for source in ("import urllib.request", "from http import client", "from .peer_cli import main"):
+            with self.assertRaises(ValueError):
+                release.check("roz_runner/community_cli.py", source)
 

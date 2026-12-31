@@ -1,49 +1,63 @@
 # ROZ
 
-**1.0.0-rc.2 · Offline-first résumé and application practice · MIT licensed**
+**Community Agent 2.0.0 · Offline job screening and application preparation · MIT**
 
-Build a résumé draft, compare it with one fictional job post, and check a simulated application form—all with fictional data on your device. ROZ gives job seekers a low-stakes practice run and lets recruiters explore two local form layouts. The included demos do not contact employers or submit applications.
+ROZ watches a folder of saved listings, ranks jobs against your preferences and selects relevant résumé bullets from evidence you supply. You review one posting at a time. Approval saves a text packet on your computer. **Only you can send an application.**
 
-**[Download the verified ROZ release ZIP](https://github.com/dharmadiving/ROZ/releases/download/v1.0.0-rc.2/ROZ-1.0.0-rc.2.zip)** · [SHA-256 checksum](https://github.com/dharmadiving/ROZ/releases/download/v1.0.0-rc.2/ROZ-1.0.0-rc.2.sha256)
+[Download ROZ from the public main branch](https://github.com/dharmadiving/ROZ/archive/refs/heads/main.zip) · [Agent guide](COMMUNITY.md) · [Release notes](CHANGELOG.md)
 
-**[Download the captioned 30-second demo (MP4)](https://raw.githubusercontent.com/dharmadiving/ROZ/main/images/roz-demo.mp4)** · [Read the captions](images/roz-demo-captions.srt)
+## Try the six fictional listings
 
-The clip includes a manually staged field mismatch. ROZ did not create it; the follow-up local test resets the fictional form and checks the sample field mapping and résumé attachment.
+Extract the ZIP and open [Roz-Community.html](Roz-Community.html) in your browser. Choose **Grove Transit** to see two supported requirements and one gap. Filter by **Held** to see why a perfect skill match can still fall below the salary floor. This example is read-only.
 
-<div align="center">
-<img src="images/studio.png" alt="ROZ offline résumé studio with a fictional résumé draft" width="49%">
-<img src="images/form-check.png" alt="ROZ local application form with fictional sample data and five passing checks" width="49%">
-</div>
+## Run the local agent
 
-## Two-minute demo
+Use Python 3.12 or newer with SQLite. No package install, account, API key or hosted service is required. From the extracted folder, run
 
-1. Extract the ZIP and open [Roz-Offline.html](Roz-Offline.html) in a desktop browser. Select **Try fictional example**. Use the sample already provided, or enter this fictional job description: “Security analyst with incident response and analysis experience.” Select **Build and score** and review the phrase match and résumé checks.
-2. Open [Roz-Local-Check.html](Roz-Local-Check.html), choose **Ashby style** or **Greenhouse style**, then select **Run local test**. Review the five checks and the generated fictional résumé attachment. Nothing is submitted or saved.
+```sh
+python -ES run_roz.py agent init
+```
 
-Job seekers and recruiters: please try the fictional examples and tell us what felt clear, confusing, missing, or useful. [Open a GitHub issue](https://github.com/dharmadiving/ROZ/issues/new) with the page, what you expected, what happened, and simple steps to reproduce it. Use fictional data only; do not post résumés, contact details, or other personal information.
+Open the printed **dashboard.html** path. The workspace starts with three ready roles, two held listings and one duplicate. To see the approval step, run
 
-## Optional Python demo
+```sh
+python -ES run_roz.py agent review harbor
+```
 
-The optional profile wizard needs Python 3.12 or newer. No package installation is required. Open a terminal in the extracted folder and run:
+Check the preview. Press Enter to cancel, or type `APPROVE harbor` to save that exact packet. Nothing goes to an employer. To keep screening changes while you work, run
+
+```sh
+python -ES run_roz.py agent watch
+```
+
+This terminal checks local files every 15 seconds. Refresh the dashboard after changes. Press Ctrl+C to stop. ROZ does not fetch job boards, sign in, attach documents or submit forms. The [agent guide](COMMUNITY.md) covers input formats, watch settings, approval expiry and application history.
+
+Keep the workspace on a trusted device, outside Git and synced folders. Use fictional data first. Files are plaintext. Keep personal details, credentials and original documents out of the project and public issues. See [privacy and security](SECURITY.md).
+
+## Other offline tools
+
+- [Résumé studio](Roz-Offline.html) builds a draft and scores phrase overlap. Select **Try fictional example** to begin.
+- [Practice forms](Roz-Local-Check.html) check two simulated layouts and a fictional attachment. The page never contacts an employer.
+- [Questionnaire](QUESTIONNAIRE.md) and [writing worksheet](RESUME-ATS.md) are separate exercises. External chat services are outside ROZ.
+
+[Watch the original practice tools demo](https://raw.githubusercontent.com/dharmadiving/ROZ/main/images/roz-demo.mp4) · [Captions](images/roz-demo-captions.srt)
+
+The optional profile wizard remains synthetic-only and separate from the agent. Run the check first.
 
 ```sh
 python -ES run_roz.py peer-readiness check --mode local-demo
 ```
 
-Continue only with `synthetic_only` and `safe_to_enable` set to false. Then run:
+Continue only with `synthetic_only` and `safe_to_enable` set to false.
 
 ```sh
 python -ES run_roz.py peer-readiness serve --mode local-demo --invite-email peer@example.test
 ```
 
-Open the printed 127.0.0.1 login link once in a private window. Keep the link private. Choose **Continue**, expand **Build from answers**, select **Load sample**, then **Build draft**. Review preferences, choose simulated permissions, and confirm. Close the window and press Ctrl+C in the terminal to remove the temporary profile.
+Open the printed 127.0.0.1 link once in a private window. Keep it private. Choose **Continue**, **Build from answers**, **Load sample** and **Build draft**. Review the simulated permissions. Close the window and press Ctrl+C in the terminal to remove the temporary profile.
 
-If the link expires, restart the command. If Python is unavailable, both HTML demos still work. See the [questionnaire](QUESTIONNAIRE.md) for the sample format and [review worksheet](RESUME-ATS.md) for an optional writing exercise. External chat services are outside the demo.
+## Verify a clean copy
 
-## Verify the download
+Run `python -ES tools/release.py --test`. This checks the reviewed file list and offline dependencies, builds the archive twice and tests a clean extraction. Use `--build` to also create a local ZIP and SHA-256 file in `dist`. The GitHub source ZIP and the reproducible local bundle have different layouts and checksums.
 
-The release ZIP's SHA-256 is `5846031dcd37aa2a1a11bd456a519dd8be3389e8c913d1519155496a51560948`. Compare it with the separately downloaded [published checksum](https://github.com/dharmadiving/ROZ/releases/download/v1.0.0-rc.2/ROZ-1.0.0-rc.2.sha256). In PowerShell use `Get-FileHash .\ROZ-1.0.0-rc.2.zip -Algorithm SHA256`. On Linux use `sha256sum`; on macOS use `shasum -a 256`.
-
-From the extracted directory, run `python -ES tools/release.py --test`. This checks the included manifest, rebuilds the archive twice, and tests a fresh extraction. The manifest checks contents, not publisher identity.
-
-[Security and reporting](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Release notes](CHANGELOG.md) · [License](LICENSE)
+[Report a bug with fictional steps](https://github.com/dharmadiving/ROZ/issues/new) · [Contributing](CONTRIBUTING.md) · [License](LICENSE)

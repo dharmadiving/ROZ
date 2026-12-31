@@ -1,5 +1,13 @@
 # Release notes
 
+## 2.0.0 · 2026-12-31
+
+- Added an offline Community Agent that screens, ranks and deduplicates saved listings once or on a timer. Every hold includes a reason.
+- Added a searchable review dashboard and six fictional examples. See which requirements have matching evidence and which need attention.
+- Added per-posting approval for a local text packet, a persistent decision history and self-reported application tracking. Changes to an approved listing or profile require another review when detected.
+- Kept the original studio, two practice forms and synthetic wizard separate. There is no live application submission, email access, browser automation or account connection.
+- Start with the [agent guide](COMMUNITY.md). No migration is required. Keep the new workspace outside the project.
+
 ## 1.0.0-rc.2 · 2026-12-29
 
 The public repository name is ROZ. This candidate updates the name, package and screenshots. Includes the offline résumé studio, two simulated application layouts, a sample answer sheet, and an optional local profile wizard. The source and screenshots are included under the MIT license.

@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en" translate="no"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; img-src 'none'; style-src 'sha256-+lxg1LG/JLlJJHqQtgqYx0ymXjVw7blJlcIn+kIFqzE='; script-src 'sha256-cIcWFhdoG5WNAoNL3/qBcSkoI8bpzHRFWai/kjENWYw='">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Job review · ROZ Community Agent</title><style>
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+:root {color-scheme:light; --ink:#173d36; --muted:#526b64; --line:#d8e3dd; --green:#12654e}
+body {margin:0; background:#f4f6f2; color:var(--ink); font:15px/1.5 system-ui,sans-serif}
+header {background:#103e36; color:#fff}
+header div, main {width:min(1230px,92%); margin:auto}
+header div,.row,.headerline,.filters,.meta {display:flex; align-items:center; gap:12px}
+header div {min-height:66px; flex-wrap:wrap; padding:8px 0; font-size:14px}
+header strong {font:700 30px Georgia,serif; letter-spacing:-1px}
+header span {border-left:1px solid #629388; padding-left:14px; color:#e5f5ed}
+header small {margin-left:auto; color:#c0eed2; font-size:13px}
+header small::before {content:""; display:inline-block; width:7px; height:7px;
+    margin-right:8px; background:#a0efb9; border-radius:50%}
+.headerline,.row {justify-content:space-between; flex-wrap:wrap}
+.headerline {margin:28px 0 18px; gap:5px 16px}
+h1,h2 {font:normal clamp(32px,3.7vw,46px)/1.12 Georgia,serif; margin:0}
+h2 {font-size:clamp(28px,3vw,38px); margin:5px 0 10px}
+h3 {font-size:16px; margin:0 0 8px}
+p,ul {margin:6px 0}
+.muted,.headerline p,#count {font-size:14px; color:var(--muted)}
+.layout {display:grid; grid-template-columns:minmax(320px, .88fr) 1.6fr; gap:20px; align-items:start}
+aside,#detail {min-width:0; border:1px solid var(--line); border-radius:16px; background:white;
+    box-shadow:0 3px 10px #17423806; overflow-wrap:anywhere}
+aside {overflow:hidden}
+.filters {padding:16px 16px 8px; gap:8px}
+button,input,select {font:inherit; color:inherit; border:0; background:white}
+button,select,summary {cursor:pointer}
+input,select {padding:10px; border:1px solid #9bb3ab; border-radius:8px; min-width:0; font-size:14px}
+input {flex:1}
+select {max-width:49%}
+::placeholder {color:var(--muted)}
+:focus-visible {outline:3px solid #b26418; outline-offset:2px}
+#count {margin:0; padding:4px 17px 13px}
+#list {overflow-y:auto; max-height:clamp(330px,65vh,780px); scrollbar-color:#b8cbc3 transparent}
+.job {display:grid; width:100%; text-align:left; grid-template-columns:27px minmax(0,1fr);
+    border-top:1px solid var(--line); padding:15px; gap:6px; align-items:baseline}
+.job:focus-visible {outline-offset:-4px}
+.job:hover {background:#f4f8f5}
+.job[aria-pressed=true] {background:#eaf5ed; box-shadow:inset 4px 0 var(--green)}
+.rank,.match {font-variant-numeric:tabular-nums; font-size:13px; color:var(--muted)}
+.job strong,.job .muted {display:block}
+.job .muted {margin:2px 0 10px}
+.job .row {gap:5px}
+.badge {border-radius:6px; background:#edf0f3; color:#465362; font-size:12px; font-weight:650;
+    padding:3px 9px; display:inline-block}
+.ready {background:#cef0dd; color:#124f3c}
+.held,.duplicate {background:#fff0d4; color:#7e460d}
+.approved,.applied {background:#e4ecff; color:#314e83}
+article,#no-results {padding:clamp(18px,2.4vw,32px)}
+.company {font-weight:650; color:var(--green)}
+.meta {flex-wrap:wrap; gap:6px 20px; color:var(--muted); font-size:14px}
+code {font:14px/1.55 ui-monospace,Consolas,monospace; overflow-wrap:anywhere}
+section,details {margin-top:22px; padding-top:18px; border-top:1px solid var(--line)}
+meter {width:100%; height:13px; accent-color:var(--green); display:block; margin:6px 0 12px}
+meter::-webkit-meter-bar {border:none; background:#e8efeb}
+meter::-webkit-meter-optimum-value {background:var(--green)}
+ul {padding-left:21px}
+li+li {margin-top:6px}
+li::marker {color:var(--green)}
+summary {font-weight:650; width:fit-content}
+.description {white-space:pre-wrap; margin-top:12px}
+.next {background:#f1f7f2; border:none; border-radius:10px; padding:16px}
+.next code {display:block; user-select:all; background:#143e37; padding:11px 14px; color:#fff;
+    border-radius:6px; margin:12px 0}
+footer {margin:20px 0 34px; font-size:13px; color:var(--muted)}
+@media(max-width:800px) {
+    .layout {grid-template-columns:minmax(0,1fr); gap:14px}
+    #list {max-height:245px}
+    .headerline {margin:18px 0 14px}
+    header div {gap:8px 10px}
+    header small {font-size:12px}
+    header span {padding-left:10px}
+    .filters {padding:12px 12px 6px}
+    .job {padding:12px}
+}
+</style></head>
+<body spellcheck="false">
+<header><div><strong>ROZ</strong><span>Community Agent</span><small>Offline snapshot</small></div></header>
+<main><div class="headerline"><h1>Job review</h1>
+<p>3 ready for review · 2 held · 0 approved</p></div>
+<noscript>Enable JavaScript in a local browser to review the queue.</noscript>
+<div class="layout">
+<aside aria-label="Ranked jobs">
+<div class="filters"><input id="search" type="search" autocomplete="off"
+    placeholder="Search jobs" aria-label="Search by title, company, location or ID">
+<select id="status" aria-label="Filter by status" autocomplete="off">
+<option value="all">All statuses</option><option value="ready">Ready (3)</option><option value="held">Held (2)</option><option value="duplicate">Duplicate (1)</option><option value="approved">Approved (0)</option><option value="applied">Applied (0)</option><option value="skipped">Skipped (0)</option></select></div>
+<p id="count" role="status"></p><div id="list">
+<button class="job" type="button" aria-controls="job-1" aria-pressed="false"
+        data-status="ready" data-search="data analyst harbor &amp; pine remote harbor">
+<span class="rank">01</span><span><strong>Data Analyst</strong>
+<span class="muted">Harbor &amp; Pine · Remote</span>
+<span class="row"><span class="badge ready">Ready</span><span class="match">100% match</span></span></span></button>
+<button class="job" type="button" aria-controls="job-2" aria-pressed="false"
+        data-status="ready" data-search="reporting analyst daybreak studio portland studio">
+<span class="rank">02</span><span><strong>Reporting Analyst</strong>
+<span class="muted">Daybreak Studio · Portland</span>
+<span class="row"><span class="badge ready">Ready</span><span class="match">100% match</span></span></span></button>
+<button class="job" type="button" aria-controls="job-3" aria-pressed="false"
+        data-status="ready" data-search="data analyst ii grove transit remote grove">
+<span class="rank">03</span><span><strong>Data Analyst II</strong>
+<span class="muted">Grove Transit · Remote</span>
+<span class="row"><span class="badge ready">Ready</span><span class="match">67% match</span></span></span></button>
+<button class="job" type="button" aria-controls="job-4" aria-pressed="false"
+        data-status="held" data-search="reporting analyst paper ferry portland ferry">
+<span class="rank">04</span><span><strong>Reporting Analyst</strong>
+<span class="muted">Paper Ferry · Portland</span>
+<span class="row"><span class="badge held">Held</span><span class="match">100% match</span></span></span></button>
+<button class="job" type="button" aria-controls="job-5" aria-pressed="false"
+        data-status="held" data-search="data analyst orchard maps remote orchard">
+<span class="rank">05</span><span><strong>Data Analyst</strong>
+<span class="muted">Orchard Maps · Remote</span>
+<span class="row"><span class="badge held">Held</span><span class="match">50% match</span></span></span></button>
+<button class="job" type="button" aria-controls="job-6" aria-pressed="false"
+        data-status="duplicate" data-search="data analyst harbor &amp; pine remote harbor-copy">
+<span class="rank">06</span><span><strong>Data Analyst</strong>
+<span class="muted">Harbor &amp; Pine · Remote</span>
+<span class="row"><span class="badge duplicate">Duplicate</span><span class="match">100% match</span></span></span></button></div></aside>
+<div id="detail" aria-live="polite"><div id="no-results" hidden><h2>No matching jobs</h2><p>Clear the search or choose All statuses.</p></div>
+<article id="job-1" aria-labelledby="title-1" hidden>
+<div class="row"><span class="company">Harbor &amp; Pine</span><span class="badge ready">Ready</span></div>
+<h2 id="title-1">Data Analyst</h2>
+<div class="meta"><span>Remote</span><span>$98,000 / year</span><span>ID harbor</span></div>
+
+<section><div class="row"><h3>Requirement match</h3><strong>100%</strong></div>
+<meter min="0" max="100" value="100" aria-label="Requirement match"></meter>
+<p><b>Matched</b> · SQL, Python, Data visualization</p><p><b>Gaps</b> · None</p>
+</section>
+<section><h3>Selected résumé evidence</h3><ul><li>Used SQL to reconcile a weekly inventory report across three warehouses.</li><li>Built Python checks to flag missing dates in order data.</li><li>Created a data visualization guide for the operations team.</li></ul></section>
+<details><summary>Job description and requirements</summary>
+<p class="description">Investigate inventory trends and explain weekly changes to store managers.</p><ul><li>SQL</li><li>Python</li><li>Data visualization</li></ul></details>
+<section class="next"><h3>Review this job</h3>
+<p>Check the listing, gaps and evidence. From the ROZ folder, run</p>
+<code>python -ES run_roz.py agent review harbor</code>
+<p class="muted">Approval creates a local text packet. You decide whether to submit it yourself.</p></section></article>
+<article id="job-2" aria-labelledby="title-2" hidden>
+<div class="row"><span class="company">Daybreak Studio</span><span class="badge ready">Ready</span></div>
+<h2 id="title-2">Reporting Analyst</h2>
+<div class="meta"><span>Portland</span><span>$86,000 / year</span><span>ID studio</span></div>
+
+<section><div class="row"><h3>Requirement match</h3><strong>100%</strong></div>
+<meter min="0" max="100" value="100" aria-label="Requirement match"></meter>
+<p><b>Matched</b> · Spreadsheets, Data visualization</p><p><b>Gaps</b> · None</p>
+</section>
+<section><h3>Selected résumé evidence</h3><ul><li>Created a data visualization guide for the operations team.</li><li>Maintained spreadsheets for monthly inventory planning.</li></ul></section>
+<details><summary>Job description and requirements</summary>
+<p class="description">Build a monthly scorecard with the design operations team.</p><ul><li>Spreadsheets</li><li>Data visualization</li></ul></details>
+<section class="next"><h3>Review this job</h3>
+<p>Check the listing, gaps and evidence. From the ROZ folder, run</p>
+<code>python -ES run_roz.py agent review studio</code>
+<p class="muted">Approval creates a local text packet. You decide whether to submit it yourself.</p></section></article>
+<article id="job-3" aria-labelledby="title-3" hidden>
+<div class="row"><span class="company">Grove Transit</span><span class="badge ready">Ready</span></div>
+<h2 id="title-3">Data Analyst II</h2>
+<div class="meta"><span>Remote</span><span>$92,000 / year</span><span>ID grove</span></div>
+
+<section><div class="row"><h3>Requirement match</h3><strong>67%</strong></div>
+<meter min="0" max="100" value="67" aria-label="Requirement match"></meter>
+<p><b>Matched</b> · Statistics, SQL</p><p><b>Gaps</b> · Tableau</p>
+</section>
+<section><h3>Selected résumé evidence</h3><ul><li>Used SQL to reconcile a weekly inventory report across three warehouses.</li><li>Applied statistics to compare delivery times by region.</li></ul></section>
+<details><summary>Job description and requirements</summary>
+<p class="description">Measure reliability and explain delays across a transit network.</p><ul><li>Statistics</li><li>SQL</li><li>Tableau</li></ul></details>
+<section class="next"><h3>Review this job</h3>
+<p>Check the listing, gaps and evidence. From the ROZ folder, run</p>
+<code>python -ES run_roz.py agent review grove</code>
+<p class="muted">Approval creates a local text packet. You decide whether to submit it yourself.</p></section></article>
+<article id="job-4" aria-labelledby="title-4" hidden>
+<div class="row"><span class="company">Paper Ferry</span><span class="badge held">Held</span></div>
+<h2 id="title-4">Reporting Analyst</h2>
+<div class="meta"><span>Portland</span><span>$61,000 / year</span><span>ID ferry</span></div>
+<section><h3>Screening notes</h3><ul><li>Salary is below your minimum.</li></ul></section>
+<section><div class="row"><h3>Requirement match</h3><strong>100%</strong></div>
+<meter min="0" max="100" value="100" aria-label="Requirement match"></meter>
+<p><b>Matched</b> · Spreadsheets, SQL</p><p><b>Gaps</b> · None</p>
+</section>
+<section><h3>Selected résumé evidence</h3><ul><li>Used SQL to reconcile a weekly inventory report across three warehouses.</li><li>Maintained spreadsheets for monthly inventory planning.</li></ul></section>
+<details><summary>Job description and requirements</summary>
+<p class="description">Prepare weekday performance summaries and track shipment volume.</p><ul><li>Spreadsheets</li><li>SQL</li></ul></details>
+<section class="next"><h3>Next step</h3><p>Verify the flagged details, correct the source if needed and scan again.</p></section></article>
+<article id="job-5" aria-labelledby="title-5" hidden>
+<div class="row"><span class="company">Orchard Maps</span><span class="badge held">Held</span></div>
+<h2 id="title-5">Data Analyst</h2>
+<div class="meta"><span>Remote</span><span>Salary unknown</span><span>ID orchard</span></div>
+<section><h3>Screening notes</h3><ul><li>Verify the missing annual salary.</li></ul></section>
+<section><div class="row"><h3>Requirement match</h3><strong>50%</strong></div>
+<meter min="0" max="100" value="50" aria-label="Requirement match"></meter>
+<p><b>Matched</b> · Python</p><p><b>Gaps</b> · GIS</p>
+</section>
+<section><h3>Selected résumé evidence</h3><ul><li>Built Python checks to flag missing dates in order data.</li></ul></section>
+<details><summary>Job description and requirements</summary>
+<p class="description">Review map usage patterns. Confirm the compensation range before applying.</p><ul><li>Python</li><li>GIS</li></ul></details>
+<section class="next"><h3>Next step</h3><p>Verify the flagged details, correct the source if needed and scan again.</p></section></article>
+<article id="job-6" aria-labelledby="title-6" hidden>
+<div class="row"><span class="company">Harbor &amp; Pine</span><span class="badge duplicate">Duplicate</span></div>
+<h2 id="title-6">Data Analyst</h2>
+<div class="meta"><span>Remote</span><span>$98,000 / year</span><span>ID harbor-copy</span></div>
+<section><h3>Screening notes</h3><ul><li>Possible duplicate of harbor. Check the original posting.</li></ul></section>
+<section><div class="row"><h3>Requirement match</h3><strong>100%</strong></div>
+<meter min="0" max="100" value="100" aria-label="Requirement match"></meter>
+<p><b>Matched</b> · SQL, Python, Data visualization</p><p><b>Gaps</b> · None</p>
+</section>
+<section><h3>Selected résumé evidence</h3><ul><li>Used SQL to reconcile a weekly inventory report across three warehouses.</li><li>Built Python checks to flag missing dates in order data.</li><li>Created a data visualization guide for the operations team.</li></ul></section>
+<details><summary>Job description and requirements</summary>
+<p class="description">A second listing for the same inventory team.</p><ul><li>SQL</li><li>Python</li><li>Data visualization</li></ul></details>
+<section class="next"><h3>Next step</h3><p>Compare the listings before continuing. Review the original entry.</p></section></article></div>
+</div>
+<footer>Refresh after each scan. This snapshot cannot send applications. Applied status is self-reported.</footer>
+</main><script>
+"use strict";
+const byId = id => document.getElementById(id);
+const jobs = Array.from(document.querySelectorAll(".job"));
+const search = byId("search");
+const statusFilter = byId("status");
+let current = null;
+
+function selectJob(job) {
+    if (current) {
+        current.setAttribute("aria-pressed", "false");
+        byId(current.getAttribute("aria-controls")).hidden = true;
+    }
+    current = job;
+    if (job) {
+        job.setAttribute("aria-pressed", "true");
+        byId(job.getAttribute("aria-controls")).hidden = false;
+    }
+    byId("no-results").hidden = Boolean(job);
+}
+
+function filterJobs() {
+    const query = search.value.trim().toLowerCase();
+    const status = statusFilter.value;
+    const visible = jobs.filter(job => {
+        job.hidden = (status !== "all" && job.dataset.status !== status)
+            || !job.dataset.search.includes(query);
+        return !job.hidden;
+    });
+    byId("count").textContent = visible.length + " of " + jobs.length
+        + (jobs.length === 1 ? " job" : " jobs");
+    if (!current || current.hidden) {
+        selectJob(visible[0]);
+        byId("list").scrollTop = 0;
+    }
+}
+
+jobs.forEach(job => job.addEventListener("click", () => selectJob(job)));
+byId("list").addEventListener("keydown", event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || !event.target.matches(".job")) return;
+    const visible = jobs.filter(job => !job.hidden);
+    const index = visible.indexOf(event.target);
+    const moves = {ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: visible.length - 1};
+    if (!Object.hasOwn(moves, event.key)) return;
+    event.preventDefault();
+    const next = visible[moves[event.key]];
+    if (next) {
+        next.focus();
+        selectJob(next);
+    }
+});
+search.addEventListener("input", filterJobs);
+statusFilter.addEventListener("change", filterJobs);
+filterJobs();
+</script></body></html>

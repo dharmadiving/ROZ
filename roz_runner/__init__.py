@@ -1,1 +1,1 @@
-"""ROZ offline demonstration."""
+"""ROZ Community Agent and independent practice tools."""

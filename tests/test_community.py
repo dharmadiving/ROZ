@@ -15,7 +15,7 @@ class CommunityTests(unittest.TestCase):
                       (ROOT / "tools/release.py").read_text())
 
     def test_static_pages(self):
-        for name in ('Roz-Offline.html', 'Roz-Local-Check.html'):
+        for name in ('Roz-Community.html', 'Roz-Offline.html', 'Roz-Local-Check.html'):
             html = (ROOT / name).read_text(encoding='utf8')
             for rule in ("default-src 'none'", "connect-src 'none'", "form-action 'none'"):
                 self.assertIn(rule, html)
@@ -28,14 +28,14 @@ class CommunityTests(unittest.TestCase):
     def test_community_modules_only(self):
         names = {Path(n).stem for n in release.FILES if n.startswith('roz_runner/')}
         self.assertEqual(names, {'__init__', 'answer_sheet', 'peer_cli', 'peer_intake',
-                                 'peer_profiles', 'peer_proposals', 'peer_readiness', 'peer_run_gate'})
+                                 'peer_profiles', 'peer_proposals', 'peer_readiness', 'peer_run_gate',
+                                 'community_engine', 'community_example', 'community_store',
+                                 'community_cli', 'community_report'})
         self.assertFalse(any(n.startswith('.github/') for n in release.FILES))
 
     def test_published_links(self):
-        version = (ROOT / "VERSION").read_text().strip()
         repo = "https://github.com/dharmadiving/ROZ"
-        download = f"{repo}/releases/download/v{version}/ROZ-{version}"
-        external = {download + ".zip", download + ".sha256", repo + "/issues/new",
+        external = {repo + "/archive/refs/heads/main.zip", repo + "/issues/new",
                     "https://raw.githubusercontent.com/dharmadiving/ROZ/main/images/roz-demo.mp4"}
         for name in release.FILES:
             if name.endswith('.md'):
