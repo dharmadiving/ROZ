@@ -1,5 +1,7 @@
 # Contributing to ROZ
 
+The default development repository is **dharmadiving/ROZ**. Start from main and target main for shared changes. Keep personal workspaces outside the checkout.
+
 Keep the public repository name exactly **ROZ**. Use version numbers on tags and release files only.
 
 Use a separate branch and fictional fixtures. Keep the package offline. Leave out integrations, credentials, applicant documents, logs, session links, local paths and generated outputs. Never attach real screenshots to an issue.

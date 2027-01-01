@@ -1,5 +1,11 @@
 # Release notes
 
+## 2.1.0 · 2027-01-01
+
+- Added Roz Studio, a read-only agenda with evidence filters, job cards and local decision counts. The searchable dashboard remains available.
+- Added the ten deterministic Roz Agent 2.0 roles and a resumable fictional exercise. Each listing has its own requirement results.
+- Added release checks for preview consistency, recovery and approval boundaries.
+
 ## 2.0.0 · 2026-12-31
 
 - Added an offline Community Agent that screens, ranks and deduplicates saved listings once or on a timer. Every hold includes a reason.

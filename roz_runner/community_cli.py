@@ -141,6 +141,7 @@ def main(argv):
     commands = parser.add_subparsers(dest="command", required=True)
     for name, help_text in {
         "init": "create an isolated workspace with fictional starter files",
+        "studio": "generate a read-only Roz Studio report",
         "scan": "screen the two JSON files and update the dashboard",
         "watch": "repeat scans until stopped (default 15 seconds)",
         "review": "preview one ready role and approve a local text packet",
@@ -165,6 +166,12 @@ def main(argv):
         if args.command in ("scan", "init"):
             print(summary(scan(folder)))
             print("Open", folder / "dashboard.html")
+        elif args.command == "studio":
+            from .studio import snapshot_html
+            with transaction(folder) as db:
+                rows, _ = snapshot(folder, db)
+                write_output(folder, "Roz-Studio.html", snapshot_html(rows))
+            print("Open", folder / "Roz-Studio.html")
         elif args.command == "watch":
             if not 2 <= args.interval <= 3600:
                 raise Blocked("Choose an interval from 2 to 3600 seconds.")

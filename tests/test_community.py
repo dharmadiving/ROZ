@@ -30,7 +30,8 @@ class CommunityTests(unittest.TestCase):
         self.assertEqual(names, {'__init__', 'answer_sheet', 'peer_cli', 'peer_intake',
                                  'peer_profiles', 'peer_proposals', 'peer_readiness', 'peer_run_gate',
                                  'community_engine', 'community_example', 'community_store',
-                                 'community_cli', 'community_report'})
+                                 'community_cli', 'community_report', 'studio', 'fit', 'specialist_agents',
+                                 'autonomy_supervisor'})
         self.assertFalse(any(n.startswith('.github/') for n in release.FILES))
 
     def test_published_links(self):
