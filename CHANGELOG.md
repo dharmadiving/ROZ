@@ -1,5 +1,11 @@
 # Release notes
 
+## 2.3.0 · 2027-01-01
+
+- Connected a six-step profile questionnaire, local job editor, specialist findings and interactive packet review in [Roz Desktop](DESKTOP.md).
+- Added a Windows launcher and a separate desktop shortcut. The older personal app and example shortcuts are preserved.
+- Added stale-edit and approval tests. The public installer contains no applicant data.
+
 ## 2.2.0 · 2027-01-01
 
 - Added local specialist review for saved listings, numbered evidence references, interview prompts and manual follow-up checks.

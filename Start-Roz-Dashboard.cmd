@@ -1,2 +1,2 @@
 @echo off
-start "" "%~dp0Roz-Command-Center.html"
+call "%~dp0Start-Roz.cmd"

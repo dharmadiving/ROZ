@@ -21,7 +21,7 @@ id,company,title,location,salary,description,requirements
 example,Sample Workshop,Data Analyst,Remote,90000,"Build reports, verify totals",SQL|Statistics
 ```
 
-Run `python -ES run_roz.py agent scan` and open the printed dashboard. Choose **Specialist review**. For terminal review use `python -ES run_roz.py agent analyze example` with your posting ID. Use `agent studio` to refresh the separate Studio snapshot. Analysis reconciles changed decisions and can expire old approvals. Only `agent review example` with the exact interactive confirmation can authorize a new local packet.
+Run `python -ES run_roz.py agent scan` and open the printed dashboard. Choose **Specialist review**. For terminal review use `python -ES run_roz.py agent analyze example` with your posting ID. Use `agent studio` to refresh the separate Studio snapshot. Analysis reconciles changed decisions and can expire old approvals. Use `agent review example` or the [desktop preview](DESKTOP.md) and the exact interactive confirmation to authorize one new local packet.
 
 ## Edit the profile and JSON listings
 
@@ -85,7 +85,7 @@ Select a row with the mouse or keyboard. Search by company, title, location or I
 
 ## Make a decision
 
-Run these commands individually. Substitute your posting ID for `harbor`. Each decision requires a terminal and the exact phrase shown. There is no unattended approval flag.
+Run these commands individually. Substitute your posting ID for `harbor`. Each CLI decision requires a terminal and the exact phrase shown. There is no unattended approval flag.
 
 | Command after `python -ES run_roz.py agent` | Effect |
 | --- | --- |

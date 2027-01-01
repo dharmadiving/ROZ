@@ -182,7 +182,7 @@ def local_review(row):
     if status == "applied":
         follow = "Check the original application date, employer timeline and prior replies before following up."
     next_step = {
-        "ready": "Review the exact packet in your terminal before approving.",
+        "ready": "Review the exact packet before approving.",
         "held": "Resolve the screening issues against the original listing and rescan.",
         "duplicate": "Check the original entry. Packet creation is blocked.",
         "skipped": "Reopen only if you want to reconsider this job.",

@@ -44,11 +44,11 @@ def local(folder, name):
     return path
 
 
-def initialize(folder):
+def initialize(folder, *, profile=PROFILE, jobs=JOBS):
     if folder.exists():
         raise Blocked("Choose a new workspace. Existing files were left alone.")
     folder.mkdir(mode=0o700, parents=True, exist_ok=False)
-    for name, value in (("profile.json", PROFILE), ("jobs.json", JOBS)):
+    for name, value in (("profile.json", profile), ("jobs.json", jobs)):
         with local(folder, name).open("x", encoding="utf-8", newline="\n") as stream:
             stream.write(json.dumps(value, indent=2) + "\n")
     with closing(sqlite3.connect(local(folder, "tracker.sqlite3"))) as db:

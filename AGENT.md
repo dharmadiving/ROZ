@@ -6,7 +6,7 @@ Use `python -ES run_roz.py agent analyze` for all saved listings or append an ID
 
 The separate autonomy commands below always use fictional inputs.
 
-Open [the fictional Studio preview](Roz-Command-Center.html) directly or use Start-Roz-Dashboard.cmd on Windows. Filter for required gaps and expand a job to see supporting evidence. The score is the percentage of supplied requirements with evidence. A strong match can still be held for other reasons.
+Open [the fictional Studio preview](Roz-Command-Center.html) directly. The Windows launcher now opens [Roz Desktop](DESKTOP.md). Filter for required gaps and expand a job to see supporting evidence. The score is the percentage of supplied requirements with evidence. A strong match can still be held for other reasons.
 
 ## Run the fictional exercise
 

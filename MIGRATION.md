@@ -1,5 +1,7 @@
 # Community migration audit · 2.2.0
 
+Version 2.3.0 adds a [guided desktop workflow](DESKTOP.md). The inventory below describes the earlier 2.2.0 audit.
+
 The baseline is public ROZ 2.1.1. The comparison covers the full recursive Git trees of four source branches, their manifests and the public Git tree. It counts each path once across branches, including alternate dashboard work. It is a file inventory and a review of feature coverage. It does not certify unlisted files, equivalence of every line, operating system compatibility or production readiness.
 
 ## Inventory
