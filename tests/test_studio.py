@@ -22,7 +22,11 @@ class StudioTests(unittest.TestCase):
         html = snapshot_html(evaluate(PROFILE, JOBS), demo=True, today="2027-01-01")
         self.assertEqual(html, Path("Roz-Command-Center.html").read_text(encoding="utf8"))
         self.assertEqual(html.count('class="card job '), 6)
-        self.assertNotRegex(html, r'(?i)<(script|iframe|form|img)\b|https?://|url\(')
+        visible = re.sub(r"/\*.*?\*/", "", html, flags=re.S)
+        visible, fonts = re.subn(r"url\(data:font/ttf;base64,[A-Za-z0-9+/=]+\)", "", visible)
+        self.assertEqual(fonts, 2)
+        self.assertNotRegex(visible, r'(?i)<(script|iframe|form|img)\b|https?://|url\(')
+        self.assertIn("Review next step", html)
         for target in re.findall(r'href="([^"]+)"', html):
             self.assertTrue(target.startswith("#"))
             self.assertEqual(html.count('id="' + target[1:] + '"'), 1)

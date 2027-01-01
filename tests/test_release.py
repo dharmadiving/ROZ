@@ -33,3 +33,11 @@ class ReleaseTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 release.check("roz_runner/community_cli.py", source)
 
+
+    def test_embedded_font_integrity_and_adjacent_secrets(self):
+        name = "Roz-Command-Center.html"
+        page = (release.ROOT / name).read_text(encoding="utf8")
+        with self.assertRaises(ValueError):
+            release.check(name, page.replace("base64,A", "base64,B", 1))
+        with self.assertRaises(ValueError):
+            release.check(name, page + "someone@" + "example.org")

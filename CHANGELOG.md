@@ -1,5 +1,10 @@
 # Release notes
 
+## 2.1.1 · 2027-01-01
+
+- Updated Studio with sidebar navigation, a next-step checklist and the application pipeline. The example and workspace reports use the same renderer.
+- Bundled two local DM Sans fonts under the [SIL Open Font License](OFL.txt). The release check verifies both embedded fonts.
+
 ## 2.1.0 · 2027-01-01
 
 - Added Roz Studio, a read-only agenda with evidence filters, job cards and local decision counts. The searchable dashboard remains available.

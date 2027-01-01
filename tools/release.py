@@ -13,7 +13,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = """
-roz_runner/fit.py roz_runner/specialist_agents.py roz_runner/autonomy_supervisor.py roz_runner/studio.py
+OFL.txt roz_runner/studio_fonts.py roz_runner/fit.py roz_runner/specialist_agents.py roz_runner/autonomy_supervisor.py roz_runner/studio.py
 tests/test_specialist_agents.py tests/test_studio.py Roz-Command-Center.html Start-Roz-Dashboard.cmd AGENT.md
 .gitattributes .gitignore CHANGELOG.md CONTRIBUTING.md VERSION Roz-Offline.html Roz-Local-Check.html images/studio.png images/form-check.png images/roz-demo-captions.srt tests/test_community.py AGENTS.md LICENSE README.md SECURITY.md
 run_roz.py roz_runner/__init__.py roz_runner/peer_cli.py roz_runner/peer_intake.py
@@ -33,9 +33,27 @@ FORBIDDEN = re.compile(
 )
 
 
+# Exact reviewed DM Sans CSS tokens include incidental key-like byte sequences.
+FONT_HASHES = {
+    "abdc5aaeaab292cb854a939bdad35f26564bda9676e2b9fa19030bffbbcb424d",
+    "f973f98ce24e4b44f94696fcf49d5ea99282ded349ad227e2dbea4ab85805593",
+}
+
+
+def verified_font(match):
+    if hashlib.sha256(match.group().encode()).hexdigest() not in FONT_HASHES:
+        raise ValueError("Unreviewed embedded font")
+    return ""
+
+
 def check(name, text):
-    if FORBIDDEN.search(text) or any(not address.lower().endswith("@example.test")
-                                   for address in re.findall(r"[\w.+-]+@[\w.-]+\.\w+", text)):
+    scanned = text
+    if name in {"Roz-Command-Center.html", "roz_runner/studio_fonts.py"}:
+        scanned, count = re.subn(r"url\(data:font/ttf;base64,[A-Za-z0-9+/=]+\)", verified_font, text)
+        if count != 2:
+            raise ValueError("Expected the two reviewed fonts")
+    if FORBIDDEN.search(scanned) or any(not address.lower().endswith("@example.test")
+                                   for address in re.findall(r"[\w.+-]+@[\w.-]+\.\w+", scanned)):
         raise ValueError("Private data review required in " + name)
     if not name.endswith(".py"):
         return
@@ -140,7 +158,7 @@ def main():
     if args.build:
         folder = ROOT / "dist"
         folder.mkdir(exist_ok=True)
-        path = folder / "ROZ-2.1.0.zip"
+        path = folder / "ROZ-2.1.1.zip"
         sidecar = path.with_suffix(".sha256")
         for target in (folder, path, sidecar):
             if target.resolve() != target or target.is_symlink():

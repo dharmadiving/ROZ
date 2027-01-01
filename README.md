@@ -1,6 +1,6 @@
 # ROZ
 
-**Community Agent 2.1.0 · Offline job screening and application preparation · MIT**
+**Community Agent 2.1.1 · Offline job screening and application preparation · MIT**
 
 ROZ watches a folder of saved listings, ranks jobs against your preferences and selects relevant résumé bullets from evidence you supply. You review one posting at a time. Approval saves a text packet on your computer. **Only you can send an application.**
 
@@ -8,7 +8,7 @@ ROZ watches a folder of saved listings, ranks jobs against your preferences and 
 
 ## Roz Studio and Agent 2.0
 
-Open [Roz Studio](Roz-Command-Center.html) for a fictional report with evidence filters, an agenda and outcomes. Run `python -ES run_roz.py autonomy run` to try the ten specialist roles on the bundled examples. See the [specialist guide](AGENT.md) for checkpoints and workspace reports.
+After extracting the ZIP, open [Roz Studio](Roz-Command-Center.html) for a fictional report with evidence filters, an agenda and outcomes. Run `python -ES run_roz.py autonomy run` to try the ten specialist roles on the bundled examples. See the [specialist guide](AGENT.md) for checkpoints and workspace reports.
 
 ## Try the six fictional listings
 
