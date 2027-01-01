@@ -14,7 +14,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 FILES = """
 OFL.txt roz_runner/studio_fonts.py roz_runner/fit.py roz_runner/specialist_agents.py roz_runner/autonomy_supervisor.py roz_runner/studio.py
-tests/test_specialist_agents.py tests/test_studio.py Roz-Command-Center.html Start-Roz-Dashboard.cmd AGENT.md
+MIGRATION.md tests/test_specialist_agents.py tests/test_studio.py Roz-Command-Center.html Start-Roz-Dashboard.cmd AGENT.md
 .gitattributes .gitignore CHANGELOG.md CONTRIBUTING.md VERSION Roz-Offline.html Roz-Local-Check.html images/studio.png images/form-check.png images/roz-demo-captions.srt tests/test_community.py AGENTS.md LICENSE README.md SECURITY.md
 run_roz.py roz_runner/__init__.py roz_runner/peer_cli.py roz_runner/peer_intake.py
 roz_runner/peer_profiles.py roz_runner/peer_proposals.py roz_runner/peer_readiness.py
@@ -61,7 +61,7 @@ def check(name, text):
         if isinstance(node, ast.ImportFrom):
             if name.startswith("roz_runner/community_") and node.level and (
                     node.level != 1 or node.module not in {
-                        "community_engine", "community_store", "community_report", "community_example", "studio"}):
+                        "community_engine", "community_store", "community_report", "community_example", "studio", "specialist_agents"}):
                 raise ValueError("Unreviewed relative import in " + name)
             modules = [] if node.level else [node.module]
         elif isinstance(node, ast.Import):
@@ -73,7 +73,7 @@ def check(name, text):
             if root not in sys.stdlib_module_names and root not in {"roz_runner", "tools"}:
                 raise ValueError("Unexpected dependency in " + name)
             if name.startswith("roz_runner/community_") and root not in {
-                "argparse", "base64", "collections", "contextlib", "fractions", "hashlib",
+                "argparse", "base64", "collections", "contextlib", "csv", "io", "fractions", "hashlib",
                 "html", "json", "os", "pathlib", "re", "sqlite3", "sys", "tempfile", "time",
                 "unicodedata"
             }:
@@ -158,7 +158,7 @@ def main():
     if args.build:
         folder = ROOT / "dist"
         folder.mkdir(exist_ok=True)
-        path = folder / "ROZ-2.1.1.zip"
+        path = folder / "ROZ-2.2.0.zip"
         sidecar = path.with_suffix(".sha256")
         for target in (folder, path, sidecar):
             if target.resolve() != target or target.is_symlink():

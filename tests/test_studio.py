@@ -27,6 +27,7 @@ class StudioTests(unittest.TestCase):
         self.assertEqual(fonts, 2)
         self.assertNotRegex(visible, r'(?i)<(script|iframe|form|img)\b|https?://|url\(')
         self.assertIn("Review next step", html)
+        self.assertEqual(html.count("<summary>Specialist review</summary>"), 6)
         for target in re.findall(r'href="([^"]+)"', html):
             self.assertTrue(target.startswith("#"))
             self.assertEqual(html.count('id="' + target[1:] + '"'), 1)

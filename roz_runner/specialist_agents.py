@@ -1,7 +1,7 @@
 """Ten deterministic specialist agents for Roz Agent 2.0.
 
 This module deliberately uses no network, browser, credentials, model provider,
-or filesystem access. Inputs must be explicitly marked synthetic. The agents
+or filesystem access. The fixture API requires synthetic mode. Local review uses screened workspace rows. The agents
 produce review artifacts; they never fill, upload, email, or submit anything.
 """
 from __future__ import annotations
@@ -142,3 +142,82 @@ class RozAgentOrchestrator:
         }
         return {"version": "2.0", "mode": "synthetic_only", "outputs": outputs,
                 "external_actions_performed": False, "approval_required": True}
+
+
+def local_review(row):
+    """Explain one screened, history-reconciled row without changing its decision."""
+    from .community_engine import _key, _phrase
+
+    status = row["status"]
+    required = row["requirements"]
+    supported = row["matched"]
+    gaps = row["gaps"]
+    bullets = row["bullets"]
+    mapping = []
+    for term in supported:
+        pattern = _phrase(_key(term))
+        # Evidence numbers refer to the exact local packet order.
+        indices = [str(i) for i, line in enumerate(bullets, 1) if pattern.search(_key(line))]
+        if not indices:
+            raise ValueError("Inconsistent evidence")
+        mapping.append(f'{term} → evidence {", ".join(indices)}')
+    if sorted(required) != sorted(supported + gaps):
+        raise ValueError("Unaccounted requirement")
+
+    history = {
+        "applied": "Marked applied locally. Check your receipt before any further action.",
+        "duplicate": "Possible repeat. Compare the original listing before proceeding.",
+        "approved": "A local packet was approved. Delivery is unconfirmed.",
+        "skipped": "Set aside by the reviewer.",
+    }.get(status, "No blocking decision in this workspace.")
+    if row.get("applied_at"):
+        history += " Recorded " + row["applied_at"] + " UTC."
+    pay = "Verify missing pay" if row["salary"] is None else f'Listed pay ${row["salary"]:,}'
+    interview = []
+    for term in supported[:2]:
+        interview.append(f"How did you use {term}, and what outcome can you verify?")
+    for term in gaps[:2]:
+        interview.append(f"Ask how the team uses {term}. Explain any experience gap honestly.")
+    follow = "No outreach scheduled."
+    if status == "applied":
+        follow = "Check the original application date, employer timeline and prior replies before following up."
+    next_step = {
+        "ready": "Review the exact packet in your terminal before approving.",
+        "held": "Resolve the screening issues against the original listing and rescan.",
+        "duplicate": "Check the original entry. Packet creation is blocked.",
+        "skipped": "Reopen only if you want to reconsider this job.",
+        "approved": "Check the approved packet yourself. ROZ cannot send it.",
+        "applied": "Check for a reply. Do not submit again.",
+    }[status]
+    findings = {
+        "discovery": [f'{row["location"]} · {pay}. Check that the posting is still open.'],
+        "qualification": row["reasons"] or ["Passed the saved title, location, pay and minimum evidence checks."],
+        "resume_tailoring": mapping or ["No supported requirement. Review your evidence."],
+        "ats_quality": [f"{len(supported)} of {len(required)} requirements supported by a listed skill and evidence.",
+                        "Missing support for " + ", ".join(gaps) if gaps else "All listed terms have textual support."],
+        "application_history": [history],
+        "employer_research": [f'From the saved listing for {row["company"]} — {row["description"]}',
+                              "Verify the employer, team and current opening independently."],
+        "interview_prep": interview,
+        "follow_up": [follow],
+        "audit_critic": ["Do not claim " + ", ".join(gaps) + " without evidence." if gaps else
+                         "Check the context of each match, including negations and required experience."],
+        "orchestrator": [next_step],
+    }
+    return {role.key: findings[role.key] for role in SPECIALISTS}
+
+
+def review_html(row):
+    """Keep report text inert even when a saved listing contains markup."""
+    from html import escape
+    try:
+        findings = local_review(row)
+    except ValueError:
+        return "<p>Specialist review unavailable. Check inconsistent evidence and rescan.</p>"
+    headings = ("Listing checks", "Screening", "Evidence map", "Coverage", "History",
+                "Employer checks", "Interview practice", "Follow-up", "Claim review", "Next step")
+    sections = []
+    for title, lines in zip(headings, findings.values(), strict=True):
+        items = "".join("<li>" + escape(value) + "</li>" for value in lines)
+        sections.append(f"<p><b>{title}</b></p><ul>{items}</ul>")
+    return '<details class="specialists"><summary>Specialist review</summary>' + "".join(sections) + "</details>"

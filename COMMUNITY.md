@@ -10,7 +10,20 @@ Windows uses `%LOCALAPPDATA%\ROZ\Community` by default. Other systems use a hidd
 
 Try the example in its own workspace. For a new search, create another workspace and replace the fictional inputs before making any decisions. The sample dashboard in the source folder never changes. Open the generated `dashboard.html` in the workspace.
 
-## Edit the two input files
+## Use saved listings
+
+Replace the starter profile and listings with your own local inputs. ROZ cannot read your conversations or questionnaire automatically. Keep one person per folder. Use either jobs.json or jobs.csv alongside profile.json. Move the starter jobs.json aside before using CSV. ROZ never combines the two files.
+
+Save a UTF-8 CSV with this exact header. Quote fields containing commas. Separate requirements with a vertical bar. Leave unknown salary empty. Use a stable unique ID and one line per posting. Both formats support up to 500 jobs and 2 MiB.
+
+```csv
+id,company,title,location,salary,description,requirements
+example,Sample Workshop,Data Analyst,Remote,90000,"Build reports, verify totals",SQL|Statistics
+```
+
+Run `python -ES run_roz.py agent scan` and open the printed dashboard. Choose **Specialist review**. For terminal review use `python -ES run_roz.py agent analyze example` with your posting ID. Use `agent studio` to refresh the separate Studio snapshot. Analysis reconciles changed decisions and can expire old approvals. Only `agent review example` with the exact interactive confirmation can authorize a new local packet.
+
+## Edit the profile and JSON listings
 
 Save as UTF-8 JSON. Use distinct, single-line phrases. Keep sensitive records, contact details, documents, passwords and employer credentials out of both files. A job description is treated as plain text. Check the facts independently.
 
@@ -26,7 +39,7 @@ Save as UTF-8 JSON. Use distinct, single-line phrases. Keep sensitive records, c
 }
 ```
 
-**jobs.json** is the full current list of saved postings. Keep a stable unique ID for each job. Enter the requirements as skill labels, using the same terminology as the skills in your profile.
+When using JSON, **jobs.json** is the full current list of saved postings. Keep a stable unique ID for each job. Enter the requirements as skill labels, using the same terminology as the skills in your profile.
 
 ```json
 [

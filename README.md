@@ -1,10 +1,14 @@
 # ROZ
 
-**Community Agent 2.1.1 · Offline job screening and application preparation · MIT**
+**Community Agent 2.2.0 · Offline job screening and application preparation · MIT**
 
 ROZ watches a folder of saved listings, ranks jobs against your preferences and selects relevant résumé bullets from evidence you supply. You review one posting at a time. Approval saves a text packet on your computer. **Only you can send an application.**
 
 [Download ROZ from the public main branch](https://github.com/dharmadiving/ROZ/archive/refs/heads/main.zip) · [Agent guide](COMMUNITY.md) · [Release notes](CHANGELOG.md)
+
+## Review saved listings
+
+Use [your saved CSV or JSON listings](COMMUNITY.md) with a local evidence profile. Open **Specialist review** on a job in the generated dashboard or Studio. Run `python -ES run_roz.py agent analyze` for a shortlist, then add a job ID for evidence, gaps and interview questions. Analysis cannot approve an application. See the [migration audit](MIGRATION.md).
 
 ## Roz Studio and Agent 2.0
 

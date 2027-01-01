@@ -1,5 +1,11 @@
 # Release notes
 
+## 2.2.0 · 2027-01-01
+
+- Added local specialist review for saved listings, numbered evidence references, interview prompts and manual follow-up checks.
+- Added CSV input and checks for conflicting sources, changed approvals and malformed rows.
+- Published the [migration audit](MIGRATION.md).
+
 ## 2.1.1 · 2027-01-01
 
 - Updated Studio with sidebar navigation, a next-step checklist and the application pipeline. The example and workspace reports use the same renderer.

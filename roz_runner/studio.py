@@ -1,6 +1,7 @@
 """Offline card dashboard. Native HTML controls, no active content."""
 from html import escape
 from .studio_fonts import FONT_CSS
+from .specialist_agents import review_html
 from datetime import date
 from collections import Counter
 
@@ -60,8 +61,9 @@ def job_card(job):
             f'<dl><dt>Required gaps</dt><dd>{safe(", ".join(missing["required"]) or "None flagged")}</dd>'
             f'<dt>Status</dt><dd>{safe(job["status"])}</dd>'
             f'<dt>Checks</dt><dd>{safe(" ".join(job["reasons"]) or "Review evidence")}</dd>'
-            f'<dt>Supporting lines</dt><dd>{safe(" ".join(job["bullets"]) or "None")}</dd></dl>'
-            '<p>Verify actual experience before tailoring. Do not add unsupported claims.</p></details></article>')
+            f'<dt>Supporting lines</dt><dd>{safe(" ".join(f"{n}. {line}" for n, line in enumerate(job["bullets"], 1)) or "None")}</dd></dl>'
+            '<p>Verify actual experience before tailoring. Do not add unsupported claims.</p></details>'
+            f'{review_html(job)}</article>')
 
 
 STYLE = """
@@ -100,7 +102,6 @@ def render(report):
     agenda = report["agenda"]
     task = next_task(agenda)
     stages = report["current_stages"]
-    health = report.get("desktop_health")
     mode = "Synthetic example" if report["synthetic_example"] else "Private profile snapshot"
     cards = [
         ("Discovered", report["discovered"], "Local job rows", "screening"),
@@ -176,21 +177,12 @@ def render(report):
               '<small>One listing can have multiple reasons</small></div><div class="grid two"><article class="card"><h3>Screening reasons</h3>',
               count_cards(report["screening"]), '</article><article class="card"><h3>Résumé review</h3><p class="spaced">Compare the required terms with experience you can verify. Include only supported claims.</p><a href="#matches">Explore matches &#8594;</a></article></div></section>']
     parts += ['<section class="section" id="agents"><div class="heading"><h2>Agent operations</h2>'
-              '<small>Local synthetic supervisor only</small></div><div class="grid two"><article class="card"><h3>Supervisor snapshot</h3>']
-    if health is not None:
-        parts += ['<p class="spaced">Reported status: <b>', safe(label(health["status"])),
-                  '</b></p><p class="muted">Last reported heartbeat: ', safe(health["last_heartbeat"] or "Not recorded"),
-                  ' · Not a live check</p><div class="health-grid">',
-                  *(f'<div>{safe(label(k))}<b>{safe(v)}</b></div>' for k, v in health["counts"].items()),
-                  '</div><p class="spaced">', ("Review failed or blocked tasks." if health["needs_attention"] else "No attention flag in supplied snapshot."),
-                  '</p>']
-    else:
-        parts.append('<p class="muted spaced">No supervisor health snapshot supplied. Status unknown; no agents have been started by this dashboard.</p>')
-    parts += ['</article><article class="card"><h3>Safe local workflow</h3><p class="spaced">Screen fictional jobs and review evidence.</p>'
-              '<p class="muted">Specialist runs use fictional inputs only. All external actions are blocked.</p>'
-              '<details class="spaced"><summary>Local operator commands</summary><p>Use only the bundled fictional example.</p>'
-              '<p><code>python -ES run_roz.py autonomy specialists</code></p>'
-              '<p><code>python -ES run_roz.py autonomy run</code></p></details></article></div></section>']
+              '<small>Local review only</small></div><div class="grid two"><article class="card"><h3>Ten specialist checks</h3>'
+              '<p>Open Specialist review on any listing to check evidence, missing requirements, history and interview prompts.</p>'
+              '<a href="#matches">Review listings</a></article><article class="card"><h3>Human approval</h3>'
+              '<p>Review one job at a time in the terminal. Approval saves a local packet only.</p>'
+              '<p>For a custom folder, add <code>--workspace</code> and its quoted path.</p>'
+              '<code>python -ES run_roz.py agent analyze</code></article></div></section>']
     parts += ['<section class="section" id="outcomes"><div class="heading"><h2>Outcome intelligence</h2>'
               '<small>Current listings by decision</small></div>',
               '<div class="grid two spaced">']

@@ -1,5 +1,11 @@
 # Roz Agent 2.0 and Studio
 
+## Local specialist review
+
+Use `python -ES run_roz.py agent analyze` for all saved listings or append an ID for the ten checks on one posting. A fresh example workspace includes `grove`. Try `python -ES run_roz.py agent analyze grove`. The same checks appear in the generated dashboard and Studio. Evidence numbers refer to the selected bullets for that job. History comes from the workspace tracker. Employer information comes only from the saved listing. Follow-up prompts never send messages.
+
+The separate autonomy commands below always use fictional inputs.
+
 Open [the fictional Studio preview](Roz-Command-Center.html) directly or use Start-Roz-Dashboard.cmd on Windows. Filter for required gaps and expand a job to see supporting evidence. The score is the percentage of supplied requirements with evidence. A strong match can still be held for other reasons.
 
 ## Run the fictional exercise

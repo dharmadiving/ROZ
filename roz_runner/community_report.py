@@ -1,5 +1,6 @@
 """Render an offline, read-only snapshot. No job data enters JavaScript or CSS."""
 import base64
+from .specialist_agents import review_html
 from collections import Counter
 import hashlib
 from html import escape
@@ -197,6 +198,8 @@ def _job(row, rank, custom_workspace):
     if row["reasons"]:
         reasons = "<section><h3>Screening notes</h3>" + _items(row["reasons"]) + "</section>"
     evidence = _items(row["bullets"]) if row["bullets"] else "<p>No supporting evidence selected.</p>"
+    if row["bullets"]:
+        evidence = evidence.replace("<ul>", "<ol>").replace("</ul>", "</ol>")
     matched = escape(", ".join(row["matched"])) or "None"
     gaps = escape(", ".join(row["gaps"])) or "None"
     requirements = _items(row["requirements"]) if row["requirements"] else "<p>No requirements listed.</p>"
@@ -211,6 +214,7 @@ def _job(row, rank, custom_workspace):
 <p><b>Matched</b> · {matched}</p><p><b>Gaps</b> · {gaps}</p>
 </section>
 <section><h3>Selected résumé evidence</h3>{evidence}</section>
+{review_html(row)}
 <details><summary>Job description and requirements</summary>
 <p class="description">{escape(row["description"])}</p>{requirements}</details>
 <section class="next">{_next_step(row, custom_workspace)}</section></article>"""

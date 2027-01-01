@@ -9,6 +9,7 @@ import sys
 import time
 
 from .community_report import render
+from .specialist_agents import local_review
 from .community_store import (Blocked, initialize, record, snapshot, transaction,
                               workspace, write_output)
 
@@ -141,8 +142,9 @@ def main(argv):
     commands = parser.add_subparsers(dest="command", required=True)
     for name, help_text in {
         "init": "create an isolated workspace with fictional starter files",
+        "analyze": "explain a job or list local next steps without approval",
         "studio": "generate a read-only Roz Studio report",
-        "scan": "screen the two JSON files and update the dashboard",
+        "scan": "screen the profile and saved listings and update the dashboard",
         "watch": "repeat scans until stopped (default 15 seconds)",
         "review": "preview one ready role and approve a local text packet",
         "packet": "regenerate an already approved local packet",
@@ -154,6 +156,8 @@ def main(argv):
         sub = commands.add_parser(name, help=help_text, allow_abbrev=False)
         sub.add_argument("--workspace", type=Path, default=default_folder(),
                          help="one unsynced directory outside any repository")
+        if name == "analyze":
+            sub.add_argument("id", nargs="?", help="optional saved job ID")
         if name in ACTIONS or name == "packet":
             sub.add_argument("id", help="job ID from the dashboard")
         if name == "watch":
@@ -166,6 +170,26 @@ def main(argv):
         if args.command in ("scan", "init"):
             print(summary(scan(folder)))
             print("Open", folder / "dashboard.html")
+        elif args.command == "analyze":
+            with transaction(folder) as db:
+                rows, _ = snapshot(folder, db)
+            if args.id:
+                rows = [row for row in rows if row["id"] == args.id]
+                if len(rows) != 1:
+                    raise Blocked("Choose one unique listing ID from the dashboard.")
+            for row in rows:
+                findings = local_review(row)
+                print(row["id"], row["company"], row["title"], row["status"], sep=" | ")
+                if args.id:
+                    for i, bullet in enumerate(row["bullets"], 1):
+                        print(f"Evidence {i}. {bullet}")
+                    for role, lines in findings.items():
+                        print(role.replace("_", " ").title())
+                        for line in lines:
+                            print("  -", line)
+                else:
+                    print(" ", findings["orchestrator"][0])
+            print(summary(rows))
         elif args.command == "studio":
             from .studio import snapshot_html
             with transaction(folder) as db:

@@ -1,5 +1,7 @@
 """Single-user, offline state. Only an initialized workspace may be updated."""
 from contextlib import closing, contextmanager
+import csv
+import io
 import hashlib
 import json
 import os
@@ -112,10 +114,44 @@ def record(db, key, action):
                (*key, action))
 
 
+def saved_jobs(folder):
+    """Accept one explicit source only. Never merge or replace local files."""
+    path = local(folder, "jobs.csv")
+    if not path.exists():
+        return read_input(folder, "jobs.json", 2 * 1024 * 1024)
+    if local(folder, "jobs.json").exists():
+        raise Blocked("Keep only one active listing file, jobs.csv or jobs.json.")
+    with path.open("rb") as stream:
+        raw = stream.read(2 * 1024 * 1024 + 1)
+    if len(raw) > 2 * 1024 * 1024:
+        raise Blocked("Listing file exceeds 2 MiB.")
+    fields = ["id", "company", "title", "location", "salary", "description", "requirements"]
+    rows = []
+    try:
+        reader = csv.reader(io.StringIO(raw.decode("utf-8-sig"), newline=""), strict=True)
+        if next(reader, None) != fields:
+            raise Blocked("Check the CSV header and column order in COMMUNITY.md.")
+        for values in reader:
+            if not values:
+                continue
+            if len(values) != len(fields) or len(rows) >= 500:
+                raise Blocked("Check the CSV column count and 500 listing limit.")
+            job = dict(zip(fields, values))
+            pay = job["salary"].strip()
+            if pay and (not pay.isascii() or not pay.isdecimal() or len(pay) > 8):
+                raise Blocked("Use whole annual salary digits or leave salary empty.")
+            job["salary"] = int(pay) if pay else None
+            job["requirements"] = [v.strip() for v in job["requirements"].split("|")]
+            rows.append(job)
+    except csv.Error:
+        raise Blocked("Check quoting and field sizes in jobs.csv.") from None
+    return rows
+
+
 def snapshot(folder, db):
     """Reconcile decisions against the current inputs, including removed jobs."""
     profile = read_input(folder, "profile.json", 128 * 1024)
-    jobs = read_input(folder, "jobs.json", 2 * 1024 * 1024)
+    jobs = saved_jobs(folder)
     try:
         rows = evaluate(profile, jobs)
     except ValueError as error:
@@ -127,12 +163,13 @@ def snapshot(folder, db):
 
     latest = db.execute("""SELECT * FROM events WHERE seq IN
                         (SELECT MAX(seq) FROM events GROUP BY job)""")
-    decisions, applied = {}, set()
+    decisions, applied, dates = {}, set(), {}
     for event in latest:
         job = event["job"]
         action = event["action"]
         if action == "applied":
             applied.add(event["company_role"])
+            dates[job] = event["at"]
             decisions[job] = action
         elif action in ("approved", "skipped"):
             key = (job, event["company_role"], event["fingerprint"])
@@ -146,6 +183,7 @@ def snapshot(folder, db):
             continue
         action = decisions.get(row["id"])
         if action == "applied":
+            row["applied_at"] = dates[row["id"]]
             row["status"] = action
             row["reasons"].append("This ID was marked applied by you. Verify the original posting.")
         elif keys[row["id"]][1] in applied:
