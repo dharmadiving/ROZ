@@ -31,7 +31,7 @@ class CommunityTests(unittest.TestCase):
                                  'peer_profiles', 'peer_proposals', 'peer_readiness', 'peer_run_gate',
                                  'community_engine', 'community_example', 'community_store',
                                  'community_cli', 'community_report', 'studio', 'studio_fonts', 'fit', 'specialist_agents',
-                                 'autonomy_supervisor', 'desktop'})
+                                 'autonomy_supervisor', 'desktop', 'transfer', 'windows_gcm'})
         self.assertFalse(any(n.startswith('.github/') for n in release.FILES))
 
     def test_published_links(self):

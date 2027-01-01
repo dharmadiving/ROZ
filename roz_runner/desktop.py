@@ -126,6 +126,7 @@ class Desktop:
         self.body.pack(fill="both", expand=True, padx=28, pady=22)
         self.bar = tk.Frame(root, bg=PAPER)
         self.bar.pack(side="bottom", fill="x", padx=24, pady=16, before=self.body)
+        self.importing = False
         self.guarded(self.start)
         if not self.body.winfo_children():
             self.page("Workspace unavailable", "Could not load Roz", "Check your workspace and restart the app. No example profile was substituted.")
@@ -170,7 +171,66 @@ class Desktop:
         else:
             self.setup()
 
+    def import_profile(self):
+        from tkinter import filedialog, simpledialog
+        from .transfer import unlock
+        selected = filedialog.askopenfilename(
+            title="Select the latest encrypted Roz backup or the original personal HTML",
+            initialdir=str(Path.home() / "Downloads"),
+            filetypes=[("Roz backup", "*.json"), ("Original Roz personal app", "*.html")])
+        if not selected:
+            return
+        if selected.lower().endswith(".html") and not self.dialog.askyesno(
+                "Original draft only", "The HTML contains the initial draft only. Use Backup in the old app for later edits. Continue with the original draft?"):
+            return
+        code = simpledialog.askstring("Unlock on this computer", "Enter your original Onboarding code", show="*", parent=self.root)
+        if not code:
+            return
+        answers, rules = unlock(selected, code)
+        self.begin_import(answers, rules)
+
+    def begin_import(self, answers, rules):
+        self.original = profile_at(self.folder) if self.folder.exists() else None
+        self.answers = answers
+        self.importing = True
+        self.page("Onboarding 2.0   /   Private draft", "Confirm your work locations",
+                  "Enter one location per line. Review your old rules below. Only the locations and one salary floor are used for screening.")
+        field = self.editor("", height=3, expand=False)
+        self.read_only((rules or "No location rules found.") +
+                       "\n\nCheck the imported evidence for personal details. Contacts, permissions, jobs and old decisions are excluded. Desktop will save approved fields as plaintext.")
+        def proceed():
+            self.answers["locations"] = field.get("1.0", "end-1c").strip()
+            if not self.answers["locations"]:
+                raise Blocked("Enter a location such as Remote.")
+            for i, (key, _, _) in enumerate(STEPS):
+                if not self.answers[key]:
+                    self.step(i)
+                    return
+            self.import_review()
+        self.button("Discard draft", self.discard)
+        self.button("Review import", proceed, primary=True)
+
+    def discard(self):
+        self.importing = False
+        self.answers = {}
+        self.start()
+
+    def import_review(self):
+        self.page("Imported profile   /   Review required", "Check every field",
+                  "Edit any field below. Salary applies to all jobs. Remove unsupported claims, dates or identifiers. No changes are saved until approval.")
+        inputs = {}
+        for label, (key, _, _) in zip(LABELS, STEPS):
+            self.tk.Label(self.body, text=label, bg=PAPER, fg=INK, anchor="w").pack(fill="x")
+            inputs[key] = self.editor(self.answers[key], height=1 if key == "minimum_salary" else 2,
+                                      expand=key != "minimum_salary")
+        def review():
+            self.answers = {k: f.get("1.0", "end-1c").strip() for k, f in inputs.items()}
+            self.step(5)
+        self.button("Discard draft", self.discard)
+        self.button("Preview changes", review, primary=True)
+
     def setup(self):
+        self.importing = False
         self.original = profile_at(self.folder) if self.folder.exists() else None
         self.answers = {key: "\n".join(value) if isinstance(value, list) else str(value)
                         for key, value in (self.original or {}).items()}
@@ -183,9 +243,15 @@ class Desktop:
             self.read_only("\n\n".join(f"{label}\n{self.answers[key]}" for label, (key, _, _) in zip(LABELS, STEPS))
                            + "\n\nSaved in\n" + str(self.folder))
             def approve():
+                if self.importing and self.original is not None:
+                    if not self.dialog.askyesno("Replace Desktop profile?", "Only continue for the same applicant. Replacing your Desktop profile can expire approvals. Existing listings and tracker remain. Continue?"):
+                        return
                 save_profile(self.folder, profile, self.original)
+                self.importing = False
                 self.home()
-            self.button("Back", lambda: self.step(4))
+            if self.importing:
+                self.button("Discard draft", self.discard)
+            self.button("Back", self.import_review if self.importing else lambda: self.step(4))
             self.button("Approve profile", approve, primary=True)
             return
         key, title, hint = STEPS[i]
@@ -199,9 +265,14 @@ class Desktop:
                     raise Blocked("Complete this step before continuing.")
                 if key == "minimum_salary":
                     dollars(self.answers[key])
-            self.step(i + delta)
+            if self.importing:
+                self.import_review()
+            else:
+                self.step(i + delta)
         if i:
             self.button("Back", lambda: move(-1))
+        if i == 0 and os.name == "nt" and not self.importing:
+            self.button("Import Onboarding 2.0", self.import_profile)
         self.button("Continue" if i < 4 else "Review profile", lambda: move(1), primary=True)
 
     def home(self):
@@ -213,6 +284,7 @@ class Desktop:
             self.button("Workspace", self.info, rail=True)
             if os.name == "nt":
                 self.button("Open Studio", self.open_studio, rail=True)
+                self.button("Import profile", self.import_profile, rail=True)
         self.page("Today   /   local only", "Your career, in focus.", summary(rows))
         if not rows:
             self.read_only("Your profile is ready.\n\nAdd a saved listing to see matching evidence, gaps and interview questions. No job board or account is connected.")

@@ -1,6 +1,6 @@
 # ROZ
 
-**Community Agent 2.3.0 · Offline job screening and application preparation · MIT**
+**Community Agent 2.4.0 · Offline job screening and application preparation · MIT**
 
 ROZ watches a folder of saved listings, ranks jobs against your preferences and selects relevant résumé bullets from evidence you supply. You review one posting at a time. Approval saves a text packet on your computer. **Only you can send an application.**
 
