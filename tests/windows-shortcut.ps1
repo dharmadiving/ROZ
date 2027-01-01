@@ -12,10 +12,12 @@ function Wait-RozWindow {
     for ($i=0; $i -lt 45; $i++) {
         $app = Get-Process -Name python,pythonw -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -eq 'Roz Studio' } | Select-Object -First 1
         if ($app) {
-            Start-Sleep -Seconds 1
+            $null = $app.Handle
+            Start-Sleep -Seconds 2
             if (!$app.CloseMainWindow()) { throw 'Window close failed' }
             if (!$app.WaitForExit(10000)) { throw 'Desktop did not close' }
-            if ($app.ExitCode -ne 0) { throw 'Desktop exited with error' }
+            Write-Output "Desktop process closed with code [$($app.ExitCode)]"
+            if ($app.ExitCode -ne 0) { throw "Desktop exited with error [$($app.ExitCode)]" }
             return
         }
         Start-Sleep -Seconds 1

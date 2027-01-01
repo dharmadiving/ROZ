@@ -27,6 +27,6 @@ For a ready job, select **Preview packet**, read the exact text, type the phrase
 
 Open **Roz Desktop** again to load your saved profile and tracker. **Edit profile** starts with your current answers. Revisions can expire earlier approvals. **Refresh** checks for changes and regenerates both HTML reports. On Windows, **Open Studio** opens the refreshed overview in your browser. **Workspace** shows the folder path.
 
-By default Windows uses `%LOCALAPPDATA%\ROZ\RozDesktop`. Other systems use `~/.roz-desktop`. Use one local folder per person and keep it outside Git and cloud sync. Files are plaintext. The desktop does not read conversations, recover the previous encrypted HTML app, or import another person's profile. Copy only the relevant evidence yourself.
+By default Windows uses `%LOCALAPPDATA%\ROZ\RozDesktop`. Other systems use `~/.roz-desktop`. Use one local folder per person and keep it outside Git and cloud sync. Files are plaintext. The desktop cannot read conversations or browser storage. On Windows you can [import an encrypted Onboarding backup](TRANSFER.md) for review.
 
 To use an existing trusted ROZ Community workspace, launch `python -ES run_roz.py desktop --workspace "path-to-your-folder"`. This regenerates reports and reconciles decisions in that folder. For a CSV workspace, update the CSV externally and refresh. The desktop refuses to replace CSV input. The separate [practice wizard](README.md) remains fictional.

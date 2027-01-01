@@ -2,7 +2,7 @@
 
 ## Desktop
 
-The desktop uses local plaintext files and the same per-job approval checks as the CLI. Keep both the application and its workspace on a trusted device. Use only a trusted extracted copy for a shortcut. The desktop regenerates reports on refresh and does not migrate older encrypted browser data. Review the destination before saving.
+The desktop uses local plaintext files and the same per-job approval checks as the CLI. Keep both the application and its workspace on a trusted device. Use only a trusted extracted copy for a shortcut. The desktop regenerates reports on refresh and can import an explicitly selected encrypted backup on Windows after local unlock and review. Review the destination before saving.
 
 ## Community Agent
 

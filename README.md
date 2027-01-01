@@ -8,6 +8,8 @@ ROZ watches a folder of saved listings, ranks jobs against your preferences and 
 
 ## Start with the desktop app
 
+Already using Roz Personal on Windows? [Transfer your encrypted profile](TRANSFER.md) and review the draft before saving.
+
 On Windows, extract the ZIP and open **Install-Roz-Shortcut.cmd**. Use **Roz Desktop** next time. You need Python 3.12 or newer with Tcl/Tk. To launch directly, open **Start-Roz.cmd** or run `python -ES run_roz.py desktop`.
 
 [Follow the six guided steps](DESKTOP.md), approve your profile and select **Add listing**. No JSON editing is needed. A new desktop workspace starts empty and stays separate from the fictional examples.

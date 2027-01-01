@@ -1,5 +1,10 @@
 # Release notes
 
+## 2.4.0 · 2027-01-01
+
+- Added a Windows [Onboarding transfer](TRANSFER.md) for encrypted backups and initial HTML drafts. Unlock and review take place on the local computer.
+- Added Windows shortcut and profile compatibility tests with fictional inputs.
+
 ## 2.3.0 · 2027-01-01
 
 - Connected a six-step profile questionnaire, local job editor, specialist findings and interactive packet review in [Roz Desktop](DESKTOP.md).

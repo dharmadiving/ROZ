@@ -22,4 +22,5 @@ jobs:
         shell: powershell
         run: ./tests/windows-shortcut.ps1
       - name: Verify clean package
+        if: always()
         run: python -ES tools/release.py --test
