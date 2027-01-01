@@ -1,0 +1,26 @@
+name: Windows desktop checks
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/windows-desktop.yml'
+      - '*.cmd'
+      - 'roz_runner/**'
+      - 'tests/**'
+      - 'tools/release.py'
+permissions:
+  contents: read
+jobs:
+  windows-desktop:
+    if: github.event.repository.private == false
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test desktop shortcut with isolated synthetic files
+        shell: powershell
+        run: ./tests/windows-shortcut.ps1
+      - name: Verify clean package
+        if: always()
+        run: python -ES tools/release.py --test

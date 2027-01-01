@@ -1,12 +1,14 @@
 # ROZ
 
-**Community Agent 2.3.0 · Offline job screening and application preparation · MIT**
+**Community Agent 2.4.0 · Offline job screening and application preparation · MIT**
 
 ROZ watches a folder of saved listings, ranks jobs against your preferences and selects relevant résumé bullets from evidence you supply. You review one posting at a time. Approval saves a text packet on your computer. **Only you can send an application.**
 
 [Download ROZ from the public main branch](https://github.com/dharmadiving/ROZ/archive/refs/heads/main.zip) · [Agent guide](COMMUNITY.md) · [Release notes](CHANGELOG.md)
 
 ## Start with the desktop app
+
+Already using Roz Personal on Windows? [Transfer your encrypted profile](TRANSFER.md) and review the draft before saving.
 
 On Windows, extract the ZIP and open **Install-Roz-Shortcut.cmd**. Use **Roz Desktop** next time. You need Python 3.12 or newer with Tcl/Tk. To launch directly, open **Start-Roz.cmd** or run `python -ES run_roz.py desktop`.
 

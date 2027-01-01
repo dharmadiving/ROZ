@@ -104,7 +104,7 @@ def main(argv):
     parser.add_argument("--max-steps", type=int, choices=range(1, 4))
     args = parser.parse_args(argv)
     with tempfile.TemporaryDirectory() as temp:
-        supervisor = AutonomySupervisor(args.data_root or temp)
+        supervisor = AutonomySupervisor(args.data_root or Path(temp).resolve())
         if args.command == "plan":
             result = supervisor.plan()
         elif args.command == "specialists":
