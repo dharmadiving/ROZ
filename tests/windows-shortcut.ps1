@@ -38,3 +38,13 @@ Start-Process -FilePath $link
 Wait-RozWindow
 if (Test-Path $profileDir) { throw 'Unapproved profile was written' }
 Write-Output 'Verified real shortcut launch and cancel without profile creation'
+$oldTarget = Join-Path $env:WINDIR 'System32\notepad.exe'
+$shortcut.TargetPath = $oldTarget
+$shortcut.Save()
+$oldHash = (Get-FileHash -LiteralPath $link).Hash
+$process = Start-Process -FilePath $installer -WorkingDirectory $dir -PassThru
+Wait-RozWindow
+if (!$process.WaitForExit(15000) -or $process.ExitCode -ne 0) { throw 'Upgrade installer failed' }
+$upgrade = Join-Path $desktop 'Roz Desktop 2.4.lnk'
+if ((Get-FileHash -LiteralPath $link).Hash -ne $oldHash -or $shell.CreateShortcut($upgrade).TargetPath -ne $launcher) { throw 'Shortcut conflict handling failed' }
+Write-Output 'Verified existing shortcut preserved and upgrade target correct'

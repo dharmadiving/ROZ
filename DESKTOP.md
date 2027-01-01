@@ -6,7 +6,7 @@
 2. Use Python 3.12 or later with Tcl/Tk and SQLite. The Windows installer offers Tcl/Tk as a component.
 3. Double-click **Install-Roz-Shortcut.cmd** once. It creates **Roz Desktop** and opens the app. Keep the extracted folder in place. If shortcuts are blocked, double-click **Start-Roz.cmd** each time.
 
-The new shortcut points to the launcher in this copy of ROZ. It leaves the older **Roz Studio** shortcut and its data alone. To upgrade, keep the same application path or rename your old Roz Desktop shortcut before installing a new one. The installer does not install Python or request administrator rights.
+The new shortcut points to the launcher in this copy of ROZ. It leaves the older **Roz Studio** shortcut and its data alone. If the old shortcut points elsewhere, the installer preserves it and creates **Roz Desktop 2.4** instead. The installer does not install Python or request administrator rights.
 
 On other systems run `python -ES run_roz.py desktop` from the extracted folder with Python, SQLite, Tk and a graphical display. A missing Tk module requires a Python installation with Tk support.
 

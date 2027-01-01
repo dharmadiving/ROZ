@@ -1,7 +1,7 @@
 # Import an Onboarding 2.0 profile on Windows
 
 1. Open the original Roz Studio shortcut in the browser you used before. Unlock it locally and choose **Backup**. Keep the newest Roz-encrypted-backup.json in a private folder outside Git. If you never edited your original draft, you can select Roz-Personal.html instead. HTML contains only the initial draft.
-2. Launch Start-Roz.cmd from this release. Select **Import Onboarding 2.0** on the first screen or **Import profile** in the sidebar. Choose the file and enter the old code only in the local prompt.
+2. Launch Start-Roz.cmd from this release. Select **Import Onboarding 2.0** on the first screen or **Import profile** in the sidebar. ROZ suggests the most recently modified standard backup in Downloads or the installed original when no backup is found. Confirm the correct source or browse for a different file, then enter the old code only in the local prompt.
 3. Confirm work locations, one per line. The old location and schedule notes are shown for reference. Check titles, salary, skills and evidence. Desktop uses one salary floor for all jobs. Adjust any long entries, remove personal details and keep only accurate evidence.
 4. Select **Preview changes**. Check the destination and all five fields. Select **Approve profile** only if correct. To cancel, select **Discard draft** or close the app.
 

@@ -173,11 +173,23 @@ class Desktop:
 
     def import_profile(self):
         from tkinter import filedialog, simpledialog
-        from .transfer import unlock
-        selected = filedialog.askopenfilename(
-            title="Select the latest encrypted Roz backup or the original personal HTML",
-            initialdir=str(Path.home() / "Downloads"),
-            filetypes=[("Roz backup", "*.json"), ("Original Roz personal app", "*.html")])
+        from .transfer import suggest_source, unlock
+        downloads = Path.home() / "Downloads"
+        appdata = os.environ.get("LOCALAPPDATA")
+        proposal = suggest_source(downloads, Path(appdata) if appdata else None)
+        selected = None
+        if proposal:
+            accept = self.dialog.askyesnocancel("Found a local profile",
+                f"Use {proposal}?\n\nChoose No to browse for another backup. Cancel leaves the current profile unchanged.")
+            if accept is None:
+                return
+            if accept:
+                selected = str(proposal)
+        if not selected:
+            selected = filedialog.askopenfilename(
+                title="Select the latest encrypted Roz backup or the original personal HTML",
+                initialdir=str(downloads),
+                filetypes=[("Roz backup", "*.json"), ("Original Roz personal app", "*.html")])
         if not selected:
             return
         if selected.lower().endswith(".html") and not self.dialog.askyesno(

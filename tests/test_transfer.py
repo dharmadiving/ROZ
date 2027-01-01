@@ -22,6 +22,23 @@ class TransferTests(unittest.TestCase):
         self.assertEqual(profile_from(answers), dict(roles=["Analyst"], locations=["Remote"],
             minimum_salary=80000, skills=["SQL","Python"], evidence=["Tested SQL.", "Led reviews."]))
 
+    def test_suggest_latest_standard_export(self):
+        from roz_runner.transfer import suggest_source
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp).resolve()
+            self.assertIsNone(suggest_source(base, None))
+            initial = base / "Roz Studio" / "Roz-Personal.html"
+            initial.parent.mkdir()
+            initial.touch()
+            self.assertEqual(suggest_source(base, base), initial)
+            old = base / "Roz-encrypted-backup.json"
+            old.touch()
+            os.utime(old, (1000000000, 1000000000))
+            latest = base / "Roz-encrypted-backup (1).json"
+            latest.touch()
+            (base / "Roz-encrypted-backup-ignore.json").touch()
+            self.assertEqual(suggest_source(base, base), latest)
+
     def test_invalid_format(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp).resolve() / "example.json"
@@ -53,3 +70,46 @@ class TransferTests(unittest.TestCase):
                     unlock(path, "incorrect")
                 self.assertEqual(path.read_text(), source)
                 self.assertEqual(len(list(path.parent.glob("profile.json"))), 0)
+                if ext == ".json":
+                    self.verify_desktop(path)
+
+    def verify_desktop(self, path):
+        import tkinter as tk
+        from unittest.mock import patch
+        from roz_runner.desktop import Desktop
+        folder = path.parent / "fiction"
+        root = tk.Tk()
+        self.addCleanup(root.destroy)
+        root.withdraw()
+        app = Desktop(root, folder)
+
+        def click(label):
+            button, = [item for item in app.bar.winfo_children() if item.cget("text") == label]
+            button.invoke()
+
+        def texts(widget):
+            if isinstance(widget, tk.Text):
+                yield widget
+            for child in widget.winfo_children():
+                yield from texts(child)
+
+        with patch("roz_runner.transfer.suggest_source", return_value=path), \
+                patch("tkinter.messagebox.askyesnocancel", return_value=True), \
+                patch("tkinter.simpledialog.askstring", return_value="fictional exercise"), \
+                patch("tkinter.messagebox.showerror") as errors:
+            for decision in ("Discard draft", "Approve profile"):
+                click("Import Onboarding 2.0")
+                next(texts(app.body)).insert("1.0", "Remote")
+                click("Review import")
+                click("Preview changes")
+                self.assertFalse(folder.exists())
+                click(decision)
+                errors.assert_not_called()
+                if decision == "Discard draft":
+                    self.assertFalse(folder.exists())
+            result = json.loads((folder / "profile.json").read_text())
+            self.assertEqual(result["skills"], ["SQL"])
+            self.assertEqual(result["locations"], ["Remote"])
+            self.assertEqual(result["minimum_salary"], 80000)
+            self.assertEqual(json.loads((folder / "jobs.json").read_text()), [])
+            self.assertFalse(list(folder.glob("packet-*")))

@@ -42,6 +42,7 @@ class StudioTests(unittest.TestCase):
 
     def test_separate_snapshot(self):
         with tempfile.TemporaryDirectory() as root:
+            root = Path(root).resolve()
             folder = Path(root) / "example"
             cli("agent", "init", "--workspace", folder)
             original = (folder / "dashboard.html").read_bytes()
@@ -64,6 +65,7 @@ class StudioTests(unittest.TestCase):
 
     def test_recovery(self):
         with tempfile.TemporaryDirectory() as root:
+            root = Path(root).resolve()
             supervisor = AutonomySupervisor(root)
             self.assertFalse(supervisor.plan()["safe_to_enable"])
             self.assertEqual(supervisor.run_synthetic(max_steps=1)["next_stage"], "specialists")

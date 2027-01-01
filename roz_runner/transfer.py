@@ -9,6 +9,23 @@ from pathlib import Path
 from .community_store import Blocked, distinct_keys, local, workspace
 
 
+def suggest_source(downloads, appdata):
+    """Suggest the newest standard export, then the installed original. Read no contents."""
+    try:
+        matches = [p for p in downloads.glob("Roz-encrypted-backup*.json")
+                   if re.fullmatch(r"Roz-encrypted-backup(?: \(\d+\))?\.json", p.name, re.I)
+                   and p.is_file() and not p.is_symlink()]
+        if matches:
+            return max(matches, key=lambda p: p.stat().st_mtime_ns)
+        if appdata:
+            original = appdata / "Roz Studio" / "Roz-Personal.html"
+            if original.is_file() and not original.is_symlink():
+                return original
+    except OSError:
+        pass
+    return None
+
+
 def read_envelope(path):
     path = workspace(Path(path))
     with local(path.parent, path.name).open("rb") as stream:
