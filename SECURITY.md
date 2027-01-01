@@ -1,5 +1,9 @@
 # Security and privacy
 
+## Desktop
+
+The desktop uses local plaintext files and the same per-job approval checks as the CLI. Keep both the application and its workspace on a trusted device. Use only a trusted extracted copy for a shortcut. The desktop regenerates reports on refresh and does not migrate older encrypted browser data. Review the destination before saving.
+
 ## Community Agent
 
 The agent reads saved listings from a local workspace. It has no remote provider, telemetry, browser control, credentials, submission transport or scheduled service. Use a dedicated, trusted folder for each person. Keep it outside source control, cloud sync, shared drives and backups you do not control. Check the folder printed at setup. Do not open a workspace supplied by someone else.

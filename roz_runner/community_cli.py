@@ -71,11 +71,8 @@ def decide(folder, command, job):
     verb, allowed, action = ACTIONS[command]
     if not sys.stdin.isatty() or not sys.stdout.isatty():
         raise Blocked("Interactive review in a terminal is required.")
-    with transaction(folder) as db:
-        rows, keys = snapshot(folder, db)
-        row = select(db, rows, job, allowed)
-        key = keys[job]
-        version = db.execute("SELECT MAX(seq) FROM events").fetchone()[0]
+    pending = prepare_decision(folder, command, job)
+    row = pending[0]
     preview = packet(row)
     print("Workspace:", folder)
     print(preview)
@@ -90,6 +87,25 @@ def decide(folder, command, job):
         print("Cancelled. Nothing sent.")
         return
 
+    confirm_decision(folder, command, job, pending, phrase)
+    print("Recorded", action + ". No application was sent.")
+
+
+def prepare_decision(folder, command, job):
+    _, allowed, _ = ACTIONS[command]
+    with transaction(folder) as db:
+        rows, keys = snapshot(folder, db)
+        row = select(db, rows, job, allowed)
+        key = keys[job]
+        version = db.execute("SELECT MAX(seq) FROM events").fetchone()[0]
+    return row, key, version
+
+
+def confirm_decision(folder, command, job, pending, phrase):
+    verb, allowed, action = ACTIONS[command]
+    if phrase != f"{verb} {job}":
+        raise Blocked("Confirmation did not match. No decision recorded.")
+    row, key, version = pending
     # Never hold the workspace lock during human review. Re-check under lock.
     with transaction(folder) as db:
         rows, keys = snapshot(folder, db)
@@ -99,10 +115,9 @@ def decide(folder, command, job):
             db.commit()
             raise Blocked("Inputs or decisions changed. Start a new review.")
         record(db, key, action)
-    print("Recorded", action + ". No application was sent.")
-    if command == "review":
-        export_packet(folder, job)
+    filename = export_packet(folder, job) if command == "review" else None
     scan(folder)
+    return filename
 
 
 def export_packet(folder, job):
@@ -112,6 +127,7 @@ def export_packet(folder, job):
         filename = f"packet-{job}-{keys[job][2][:12]}.txt"
         write_output(folder, filename, packet(row))
     print("Local snapshot:", filename)
+    return filename
 
 
 def explain(error):

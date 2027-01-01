@@ -180,7 +180,7 @@ def render(report):
               '<small>Local review only</small></div><div class="grid two"><article class="card"><h3>Ten specialist checks</h3>'
               '<p>Open Specialist review on any listing to check evidence, missing requirements, history and interview prompts.</p>'
               '<a href="#matches">Review listings</a></article><article class="card"><h3>Human approval</h3>'
-              '<p>Review one job at a time in the terminal. Approval saves a local packet only.</p>'
+              '<p>Review one job at a time in Roz Desktop or the terminal. Approval saves a local packet only.</p>'
               '<p>For a custom folder, add <code>--workspace</code> and its quoted path.</p>'
               '<code>python -ES run_roz.py agent analyze</code></article></div></section>']
     parts += ['<section class="section" id="outcomes"><div class="heading"><h2>Outcome intelligence</h2>'
